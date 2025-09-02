@@ -1,0 +1,7 @@
+{
+  "symbol": "BTCUSDT",
+  "depth": 1,
+  "minOrderValue": 1000,
+  "defaultOrderValue": 1000,
+  "minOrderInterval": 1
+}
