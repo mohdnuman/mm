@@ -15,10 +15,6 @@ A professional high-frequency trading market making engine built with TypeScript
 
 The system follows a modular event-driven architecture:
 
-## 🏗️ Architecture
-
-The system follows a modular event-driven architecture:
-
 ```
                           🌐 BYBIT EXCHANGE
                            (Live Trading)
