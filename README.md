@@ -15,19 +15,54 @@ A professional high-frequency trading market making engine built with TypeScript
 
 The system follows a modular event-driven architecture:
 
-```
-┌─────────────┐    ┌──────────────┐    ┌─────────────┐
-│   Bybit     │    │    NATS      │    │   Trading   │
-│  Adapter    │◄──►│  Messaging   │◄──►│   Engine    │
-└─────────────┘    └──────────────┘    └─────────────┘
-       │                   │                   │
-       ▼                   ▼                   ▼
-┌─────────────┐    ┌──────────────┐    ┌─────────────┐
-│ WebSocket   │    │  Strategy    │    │   Order     │
-│  Handler    │    │  Manager     │    │  Manager    │
-└─────────────┘    └──────────────┘    └─────────────┘
-```
+## 🏗️ Architecture
 
+The system follows a modular event-driven architecture:
+
+```
+                          🌐 BYBIT EXCHANGE
+                           (Live Trading)
+                                 ▲
+                                 │ REST API
+                                 │ Orders
+                 ┌───────────────┴──────────────┐
+                 │                              │
+        📡 WebSocket Stream              🎯 ORDER MANAGER
+         (Real-time Data)                (Trade Execution)
+                 │                              │
+                 ▼                              ▲
+         ╭─────────────────╮                    │
+         │  📊 BYBIT       │                    │
+         │    ADAPTER      │                    │
+         │                 │                    │
+         │  • Orderbook    │                    │
+         │  • Price Feed   │                    │
+         │  • Data Stream  │                    │
+         ╰─────────────────╯                    │
+                 │                              │
+                 │ Market Data                  │ Trading Signals
+                 ▼                              │
+         ╭─────────────────╮                    │
+         │  📡 NATS        │◄───────────────────┤
+         │   MESSAGE BUS   │                    │
+         │                 │                    │
+         │  • Pub/Sub      │  ┌─────────────────┴─────────────────┐
+         │  • Event Stream │  │                                   │
+         │  • Decoupling   │  ▼                                   ▲
+         ╰─────────────────╯                                      │
+                 │                                                │
+                 │ Processed Data                                 │
+                 ▼                                                │
+         ╭─────────────────╮              ╭─────────────────╮     │
+         │  🧠 MAIN        │              │  📈 TRADING     │     │
+         │    ENGINE       │◄────────────▶│    STRATEGY     │─────┘
+         │                 │              │                 │
+         │  • Orchestrator │              │  • Mid-Spread   │
+         │  • Risk Manager │              │  • Price Calc   │
+         │  • Controller   │              │  • Signal Gen   │
+         ╰─────────────────╯              ╰─────────────────╯
+
+```
 ### Core Components
 
 - **MainEngine**: Orchestrates all trading operations and component interactions
